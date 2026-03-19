@@ -1,22 +1,31 @@
 #include <stdio.h>
+
 #include <stdlib.h>
+
 #include <string.h>
 
 int main(int argc, char *argv[]) {
+
   // Flush after every printf
+
   setbuf(stdout, NULL);
 
-  // TODO: Uncomment the code below to pass the first stage
   printf("$ ");
 
-  char *buffer = NULL;
-  size_t size = 0;
+  // Wait for user input
 
-  getline(&buffer, &size, stdin);
-  buffer[strcspn(buffer, "\n")] = 0;
+  char input[100];
 
-  printf("%s: command not found", buffer);
-  free(buffer); // VERY IMPORTANT
+  fgets(input, 100, stdin);
+
+  // Remove the trailing newline
+
+  input[strlen(input) - 1] = '\0';
+
+  printf("%s: command not found\n", input);
 
   return 0;
+
 }
+
+
